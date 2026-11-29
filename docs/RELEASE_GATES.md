@@ -14,3 +14,5 @@
 For every gate, log disposition `PASS`, `BLOCKED` or `NOT_APPLICABLE`, evidence path, reviewer and date. `NOT_APPLICABLE` requires explanation. A passing `research-template audit` verifies the presence of scaffold files only. `--require-release` correctly exits nonzero for this starter. Publication readiness must be determined for an actual study and may require ethics/IRB, DUA, security, regulatory or journal approvals.
 
 CI deliberately has **read-only permissions and no production deploy step**. Any release workflow should be separate, narrowly permissioned, reviewed, and pinned to an approved revision.
+
+Agent routing is a separate structural check: `research-template agents check --root PATH` cannot execute agents, authenticate approvals or satisfy G2–G5. See [the agent workflow](AGENT_WORKFLOW.md).

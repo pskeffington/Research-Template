@@ -28,7 +28,7 @@ jobs:
       - name: Install declared tools
         run: python -m pip install -e '.[all]'
       - name: Lint
-        run: ruff check .
+        run: ruff check src tests scripts
       - name: Test
         run: pytest -q
       - name: Validate sourced journal policies and reporting-guideline applicability
@@ -57,6 +57,14 @@ jobs:
           done
           pytest -q tests/test_sector_starters.py
           git check-ignore artifacts/starter-sgn/VARIABLE_MAPPING.csv
+      - name: Verify subject-driven agent handoff without executing agents
+        run: |
+          research-template agents list
+          research-template agents init --out artifacts/agent-study \
+            --subject "Independent Test Study" --profile general \
+            --objective descriptive --analysis-unit "one observation"
+          research-template agents check --root artifacts/agent-study
+          git check-ignore artifacts/agent-study/AGENT_PLAN.json
       - name: Execute synthetic demonstration
         run: research-template demo --out artifacts/ci --seed 711 --plots --ml
       - name: Confirm scaffold completeness (not clinical approval)

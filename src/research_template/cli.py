@@ -10,6 +10,7 @@ from pathlib import Path
 
 from .provenance import create_manifest, save_json
 from .quality import REQUIRED_COLUMNS, validate_cohort
+from .research_agents import check_agents, init_agents, list_profiles, plan_agents
 from .sector_catalog import CatalogError, list_sectors, plan_sector
 from .sector_starters import (
     RecipeError,
@@ -85,7 +86,8 @@ def audit(root: Path, *, require_release: bool = False) -> int:
         "docs/SOURCE_REGISTER.md", "docs/RELEASE_GATES.md", "references/LITERATURE_MATRIX.csv",
         ".github/workflows/ci.yml", "docs/FUNCTION_CALL_SHEET.md",
         "docs/FIGURE_STANDARD.md", "src/research_template/biomed.py",
-        "src/research_template/summary.py",
+        "src/research_template/summary.py", "AGENTS.md", "docs/AGENT_WORKFLOW.md",
+        ".agents/skills/research-orchestrator/SKILL.md",
     ]
     missing = [path for path in required if not (root / path).is_file()]
     result = {
@@ -157,10 +159,44 @@ def main(argv: list[str] | None = None) -> int:
         "check-study", help="Check a study scaffold, not its scientific validity"
     )
     verify.add_argument("--root", type=Path, required=True)
+    agents = commands.add_parser("agents", help="Plan a subject-specific research agent workflow")
+    agent_commands = agents.add_subparsers(dest="agent_command", required=True)
+    agent_commands.add_parser("list", help="List supported research profiles")
+    agent_plan = agent_commands.add_parser("plan", help="Print an offline agent plan")
+    agent_init = agent_commands.add_parser("init", help="Create a new study and agent handoff")
+    for command in (agent_plan, agent_init):
+        command.add_argument("--subject", required=True)
+        command.add_argument("--profile", choices=tuple(list_profiles()), default="general")
+        command.add_argument(
+            "--objective", choices=("descriptive", "inferential", "predictive"), required=True
+        )
+    agent_init.add_argument("--out", type=Path, required=True)
+    agent_init.add_argument("--analysis-unit", required=True)
+    agent_check = agent_commands.add_parser("check", help="Validate agent plan structure only")
+    agent_check.add_argument("--root", type=Path, required=True)
     check = commands.add_parser("audit", help="Check scaffold; scientific release is blocked by default")
     check.add_argument("--root", type=Path, default=Path("."))
     check.add_argument("--require-release", action="store_true", help="Exit nonzero without approved science")
     args = parser.parse_args(argv)
+    if args.command == "agents":
+        try:
+            if args.agent_command == "list":
+                result = list_profiles()
+            elif args.agent_command == "plan":
+                result = plan_agents(args.subject, args.profile, args.objective)
+            elif args.agent_command == "init":
+                destination = init_agents(
+                    args.out, subject=args.subject, profile=args.profile,
+                    objective=args.objective, analysis_unit=args.analysis_unit,
+                )
+                result = {"directory": str(destination), **check_agents(destination)}
+            else:
+                result = check_agents(args.root)
+        except (OSError, ValueError, TypeError) as error:
+            print(json.dumps({"status": "BLOCKED", "reason": str(error)}, indent=2))
+            return 2
+        print(json.dumps(result, indent=2))
+        return int(result.get("status") == "FAIL")
     if args.command == "init-study":
         try:
             project = create_study(

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Orchestrator"
+  short_description: "Research Orchestrator for evidence-grounded studies"
+  default_prompt: "Use research-orchestrator for the current bounded research task; report evidence and blockers."

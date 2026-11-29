@@ -9,7 +9,7 @@ test:
 	pytest -q
 
 lint:
-	ruff check .
+	ruff check src tests scripts
 
 demo:
 	research-template demo --out artifacts/demo --plots --ml

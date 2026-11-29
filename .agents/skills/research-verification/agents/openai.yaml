@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Verification"
+  short_description: "Research Verification for evidence-grounded studies"
+  default_prompt: "Use research-verification for the current bounded research task; report evidence and blockers."

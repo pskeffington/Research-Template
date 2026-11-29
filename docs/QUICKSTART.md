@@ -22,6 +22,12 @@ The demo does not use actual records. R is optional for the Python workflow.
 The separate R/tidyverse plotting examples are documented in
 [R research modules](../R/README.md).
 
+## Optional: start a subject-specific agent workflow
+
+Run research-template agents list, then follow [the agent workflow](AGENT_WORKFLOW.md)
+to generate a draft study and a reviewable agent plan. No agent execution or
+external data retrieval is performed by the initializer.
+
 ## 2. Create your own empty study
 
 ~~~bash
