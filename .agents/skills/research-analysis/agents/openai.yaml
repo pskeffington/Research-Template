@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Analysis"
+  short_description: "Research Analysis for evidence-grounded studies"
+  default_prompt: "Use research-analysis for the current bounded research task; report evidence and blockers."

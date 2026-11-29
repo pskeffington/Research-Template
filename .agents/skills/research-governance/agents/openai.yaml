@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Governance"
+  short_description: "Research Governance for evidence-grounded studies"
+  default_prompt: "Use research-governance for the current bounded research task; report evidence and blockers."

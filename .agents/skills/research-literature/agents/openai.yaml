@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Literature"
+  short_description: "Research Literature for evidence-grounded studies"
+  default_prompt: "Use research-literature for the current bounded research task; report evidence and blockers."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Reporting"
+  short_description: "Research Reporting for evidence-grounded studies"
+  default_prompt: "Use research-reporting for the current bounded research task; report evidence and blockers."

@@ -53,6 +53,26 @@ research-template check-study --root artifacts/studies/my-study
 ~~~
 
 The initializer produces a blank protocol, variable dictionary, source register, and explicitly blocked release state. It refuses to overwrite an existing directory; the structural checker cannot authorize scientific conclusions or publication.
+## Start with a research subject and agent team
+
+Choose a subject, research profile, objective and analysis unit. Generate a
+reviewable plan and a blank study without downloading data or starting agents.
+
+~~~bash
+research-template agents list
+research-template agents init --out artifacts/studies/my-research \
+  --subject "My research question" --profile general \
+  --objective descriptive --analysis-unit "one observation"
+research-template agents check --root artifacts/studies/my-research
+~~~
+
+Read the [agent deployment guide](docs/AGENT_WORKFLOW.md) and
+[repository agent contract](AGENTS.md). Seven local skills cover research
+coordination, literature, source governance, methods, analysis, verification
+and reporting. A configured agent runtime is required for actual execution.
+The plan does not authorize data access or publication. See the
+[production-readiness gates](docs/PRODUCTION_READINESS.md).
+
 ## Publicly documented cancer research sectors
 
 The optional catalog maps the **four Dartmouth Cancer Center research programs** to independent public dataset reference plans. It is an external thematic index, not a Dartmouth-created package, collaboration, affiliation or institutional endorsement. No institutional data, private research records or copyrighted code are included.
@@ -190,7 +210,6 @@ To create an independent repository from this starter, **Use this template → C
 ## Reference architecture
 
 - [Best Practices Git](https://github.com/pskeffington/Best-Practices-Git): research-to-release lifecycle and audit gates.
-- [Research literature references](references/LITERATURE_MATRIX.csv): external methods, visualization standards, and reproducibility sources.
 - [Literature matrix](references/LITERATURE_MATRIX.csv): authoritative external methodological and tool documentation, with implementation mapping.
 
 **Scope:** reusable template and pedagogical executable examples; not a claim of independent external validation. This template's implementation is original and does not import private datasets or protected teaching materials.
@@ -211,7 +230,7 @@ This template is **not tied to any dataset, gene panel, cohort, disease, or jour
 - [Function-call sheet](docs/FUNCTION_CALL_SHEET.md) contains working Python and R calls and preconditions.
 - [Research release gates](docs/RELEASE_GATES.md) separate code quality, scientific validity, data rights, and approval to share outputs.
 
-### Use this repository as your own research project
+### Study-specific implementation and review
 
 1. Choose **Use this template** on GitHub, or clone the repository.
 2. Run the synthetic Python and R examples and baseline tests before substituting your own inputs.

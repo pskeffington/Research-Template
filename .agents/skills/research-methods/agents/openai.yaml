@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Methods"
+  short_description: "Research Methods for evidence-grounded studies"
+  default_prompt: "Use research-methods for the current bounded research task; report evidence and blockers."
